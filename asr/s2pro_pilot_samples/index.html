@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fish Audio S2-Pro L2 口音试听样本</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 980px; margin: 24px auto; padding: 0 16px; color: #1f2937; background: #f8fafc; }
+  h1 { font-size: 22px; margin-bottom: 6px; }
+  p.sub { color: #475569; margin-top: 0; }
+  h2 { font-size: 17px; margin: 24px 0 10px; border-left: 4px solid #2563eb; padding-left: 10px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .card.warn { border-left: 4px solid #dc2626; }
+  .meta { font-size: 13px; color: #475569; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .badge { background: #eff6ff; color: #1d4ed8; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+  .badge.red { background: #fef2f2; color: #b91c1c; }
+  audio { width: 100%; margin: 6px 0 10px; }
+  .row { font-size: 13px; line-height: 1.5; margin: 3px 0; }
+  .lbl { font-weight: 600; color: #334155; display: inline-block; width: 46px; }
+</style>
+</head>
+<body>
+<h1>Fish Audio S2-Pro 跨语言 L2 口音试点样本（10 条）</h1>
+<p class="sub">使用中文参考声线（<code>zh_m1</code> / <code>zh_f1</code> / <code>zh_south</code>）合成日语与泰语，直接测试是否具备训练 L2 LoRA 的真实声学价值。</p>
+<div id="root"></div>
+<script>
+const ITEMS = [
+  {sec:"日语 L2 样本（5 条 — 10/10 有效）", id:"ja_01", spk:"zh_m1", tag:"无", dur:"7.6s", stat:"auto=ja 86.54",
+   ref:"音声認識モデルには PyTorch、TensorRT、CUDA、および Kubernetes が広く利用されています。",
+   hyp:"インシングモデルには P-Torch、TensorT、CudaおよびKubernetesが広く利用されています。"},
+  {id:"ja_02", spk:"zh_f1", tag:"无", dur:"12.3s", stat:"auto=ja 94.55",
+   ref:"合格率は 84.5% から 91.8% に上昇し、認証コード 008429 と注文番号 20261105004821 を確認してください。",
+   hyp:"復興流は 84.5%から 91.8% に上昇し、認証コード 008429 と注文番号 20261105 004821 を確認してください。"},
+  {id:"ja_06", spk:"zh_south", tag:"[with strong accent]", dur:"9.3s", stat:"auto=ja 71.15",
+   ref:"音声認識モデルには PyTorch、TensorRT、CUDA、および Kubernetes が広く利用されています。",
+   hyp:"印象種モデルには P-Touch、1030、Kuda、およびKubernetesが広く利用されています。"},
+  {id:"ja_08", spk:"zh_f1", tag:"[with strong accent]", dur:"6.5s", stat:"auto=ja 73.77",
+   ref:"オープンソース基盤には Docker、FastAPI、Redis、PostgreSQL、および GitHub Actions が含まれます。",
+   hyp:"OpenSource基盤には Docker、Fast API、Radis、PostGraySkill、およびGitHub Actionsが含まれます。"},
+  {id:"ja_09", spk:"zh_south", tag:"[with strong accent]", dur:"11.1s", stat:"auto=ja 80.39",
+   ref:"連絡先の電話番号は 13910445566 で、テスト用メールアドレスは support_02@demo.org です。",
+   hyp:"連絡先の電話番号は 13910445566で、テスト用メールアドレスは SupportOyo。"},
+  {sec:"泰语 L2 样本（4 条高质量 + 1 条数字失败对照）", id:"th_01", spk:"zh_f1", tag:"无", dur:"5.6s", stat:"auto=en 26.98 → 强制泰语 80.95",
+   ref:"โมเดลประมวลผลเสียงใช้ PyTorch, TensorRT, CUDA และ Kubernetes ในระบบจริง",
+   hyp:"[强制泰语] โมเดลประมวิต์ผลเส้น ใช้ Ptorch, TensureT, CUDA และ Kubernetes ในละปกจริง"},
+  {id:"th_03", spk:"zh_m1", tag:"无", dur:"7.3s", stat:"auto=en 52.11 → 强制泰语 73.24",
+   ref:"โครงการโอเพนซอร์สประกอบด้วย Docker, FastAPI, Redis, PostgreSQL และ GitHub Actions",
+   hyp:"[强制泰语] ครองคันต์ Open Source ประกอบ ด้วย Docker, FastAPI, Redis, Postgres และ GitHub Actions"},
+  {id:"th_06", spk:"zh_m1", tag:"[with strong accent]", dur:"8.0s", stat:"auto=en 36.51 → 强制泰语 85.71",
+   ref:"โมเดลประมวลผลเสียงใช้ PyTorch, TensorRT, CUDA และ Kubernetes ในระบบจริง",
+   hyp:"[强制泰语] โมเดลประมวลโพงเสียงชาย Ptorch, Tensor, CUDA และ Kubernetes ในระบบจริง"},
+  {id:"th_10", spk:"zh_f1", tag:"[with strong accent]", dur:"6.8s", stat:"auto=en 6.10 → 强制泰语 90.24",
+   ref:"ระบบ AI Agent จะแยกแยะคำสั่งของผู้ใช้แล้วเรียกใช้เครื่องมือและโมเดลเฉพาะทางอัตโนมัติ",
+   hyp:"[强制泰语] Lobo AI Agent จะแย่แย่คำสั่งของผู้ใช้แล้วเรียกใช้เคลื่องมือและโมเดลเฉพาะทางอตโนมัติ"},
+  {id:"th_09", spk:"zh_m1", tag:"[with strong accent]", dur:"12.1s", stat:"失败对照：阿拉伯数字读成中文", warn:true,
+   ref:"หมายเลขโทรศัพท์ติดต่อคือ 13910445566 และอีเมลทดสอบคือ support_02@demo.org",
+   hyp:"ไม่เลย โทรศัพท์ ตุดต่อคือ ยาวสามจียาวหลิงซีซีอาวอาวเรียวเรียว และอีเมลทดสถอคือ สโพอร์อันกโลแอตเต้ ดีโมโตโอล"}
+];
+const root = document.getElementById("root");
+for (const it of ITEMS) {
+  if (it.sec) { const h = document.createElement("h2"); h.textContent = it.sec; root.appendChild(h); }
+  const d = document.createElement("div"); d.className = "card" + (it.warn ? " warn" : "");
+  d.innerHTML = `<div class="meta"><strong>${it.id}</strong><span>声线: ${it.spk}</span><span>标签: ${it.tag}</span><span>时长: ${it.dur}</span><span class="badge ${it.warn?'red':''}">${it.stat}</span></div>
+    <audio controls preload="none" src="wav/${it.id}.wav"></audio>
+    <div class="row"><span class="lbl">REF</span>${it.ref}</div>
+    <div class="row"><span class="lbl">HYP</span>${it.hyp}</div>`;
+  root.appendChild(d);
+}
+</script>
+</body>
+</html>
